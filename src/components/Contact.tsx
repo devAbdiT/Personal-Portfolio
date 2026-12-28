@@ -9,7 +9,9 @@ interface FormErrors {
   message?: string;
 }
 
-const CONTACT_ENDPOINT = import.meta.env.VITE_CONTACT_FORM_ENDPOINT as string | undefined;
+const CONTACT_ENDPOINT =
+  (import.meta.env.VITE_CONTACT_FORM_ENDPOINT as string | undefined) ||
+  'https://formspree.io/f/mgaydvyn';
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
@@ -74,7 +76,14 @@ export function Contact() {
       });
 
       if (!response.ok) {
-        throw new Error('Request failed');
+        const data = (await response.json().catch(() => null)) as {
+          errors?: Array<{ message?: string }>;
+        } | null;
+        const apiError = data?.errors
+          ?.map((err) => err.message)
+          .filter(Boolean)
+          .join(' ');
+        throw new Error(apiError || 'Request failed');
       }
 
       setStatus('success');
@@ -83,11 +92,11 @@ export function Contact() {
       setEmail('');
       setMessage('');
       setErrors({});
-    } catch {
+    } catch (err) {
       setStatus('error');
-      setStatusMessage(
-        'Something went wrong while sending your message. Please try again or email abditadesse89@gmail.com directly.'
-      );
+      const fallback =
+        'Something went wrong while sending your message. Please try again or email abditadesse89@gmail.com directly.';
+      setStatusMessage(err instanceof Error && err.message !== 'Request failed' ? err.message : fallback);
     }
   };
 
@@ -168,15 +177,20 @@ export function Contact() {
           {/* Contact Form Card */}
           <form
             onSubmit={handleSubmit}
+            action={CONTACT_ENDPOINT}
+            method="POST"
             noValidate
             className="lg:col-span-3 bg-slate-900/60 backdrop-blur-xl p-6 sm:p-8 rounded-3xl border border-white/5 shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex flex-col gap-5"
           >
+            {/* Formspree honeypot field for basic spam filtering */}
+            <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
             <div>
               <label htmlFor="contact-name" className="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-2">
                 Name
               </label>
               <input
                 id="contact-name"
+                name="name"
                 type="text"
                 value={name}
                 onChange={(e) => {
@@ -201,6 +215,7 @@ export function Contact() {
               </label>
               <input
                 id="contact-email"
+                name="email"
                 type="email"
                 value={email}
                 onChange={(e) => {
@@ -225,6 +240,7 @@ export function Contact() {
               </label>
               <textarea
                 id="contact-message"
+                name="message"
                 rows={4}
                 value={message}
                 onChange={(e) => {
