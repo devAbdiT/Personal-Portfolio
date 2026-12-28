@@ -131,3 +131,37 @@ export const projects: ProjectItem[] = [
     },
   },
 ];
+
+// Maps skill labels from Skills.tsx to normalized terms matched against each project's
+// verified tags and architecture breakdown.
+const skillAliases: Record<string, string[]> = {
+  'react': ['react'],
+  'next.js': ['next.js'],
+  'redux toolkit': ['redux'],
+  'tailwind css': ['tailwind'],
+  'shadcn/ui': ['shadcn'],
+  'prisma orm': ['prisma'],
+  'postgresql': ['postgresql'],
+  'mongodb': ['mongodb'],
+  'typescript': ['typescript'],
+  'auth & rbac': ['nextauth', 'better auth', 'role-based'],
+  'rest apis': ['api routes', 'app router apis', 'fakestoreapi'],
+};
+
+export function projectMatchesSkill(project: ProjectItem, skillName: string): boolean {
+  const key = skillName.toLowerCase();
+  const terms = skillAliases[key];
+  if (!terms) return false;
+
+  const haystack = [
+    project.description,
+    ...project.tags,
+    project.details.frontend,
+    project.details.backend,
+    project.details.database,
+  ]
+    .join(' ')
+    .toLowerCase();
+
+  return terms.some((term) => haystack.includes(term));
+}

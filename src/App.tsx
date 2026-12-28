@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Background } from './components/Background';
 import { SideNav } from './components/SideNav';
 import { MobileNav } from './components/MobileNav';
@@ -19,6 +20,8 @@ import { PowerModeProvider } from './contexts/PowerModeContext';
 import { AudioProvider } from './contexts/AudioContext';
 
 export default function App() {
+  const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
+
   return (
     <PowerModeProvider>
       <AudioProvider>
@@ -35,8 +38,14 @@ export default function App() {
         <AudioToggle />
         <main className="pb-24 sm:pb-0 pl-0 sm:pl-32 md:pl-40 lg:pl-48 relative">
           <Hero />
-          <Projects />
-          <Skills />
+          <Projects
+            selectedSkill={selectedSkill}
+            onClearSkill={() => setSelectedSkill(null)}
+          />
+          <Skills
+            selectedSkill={selectedSkill}
+            onSelectSkill={setSelectedSkill}
+          />
           <Experience />
           <Contact />
           <Footer />

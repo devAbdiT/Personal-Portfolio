@@ -1,5 +1,5 @@
-import { useMemo, useState, ComponentType } from 'react';
-import { ExternalLink, Github, Info } from 'lucide-react';
+import { useEffect, useMemo, useState, ComponentType } from 'react';
+import { ExternalLink, Github, Info, X } from 'lucide-react';
 import { TiltCard } from './TiltCard';
 import { motion } from 'motion/react';
 import {
@@ -9,7 +9,7 @@ import {
   HabitTrackerThumb,
   TypeRaceThumb,
 } from './ProjectThumbs';
-import { projects, type ProjectItem } from '../data/projects';
+import { projects, projectMatchesSkill, type ProjectItem } from '../data/projects';
 import { ProjectDetailsModal } from './ProjectDetailsModal';
 
 const thumbMap: Record<string, ComponentType> = {
@@ -20,9 +20,39 @@ const thumbMap: Record<string, ComponentType> = {
   'lumina-shop': LuminaShopThumb,
 };
 
-export function Projects() {
+interface ProjectsProps {
+  selectedSkill?: string | null;
+  onClearSkill?: () => void;
+}
+
+export function Projects({ selectedSkill = null, onClearSkill }: ProjectsProps) {
   const [selectedTech, setSelectedTech] = useState<string>('All');
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
+
+  // Allow terminal `open <project>` command to open a project's details modal
+  useEffect(() => {
+    const handleOpenDetails = (e: Event) => {
+      const slug = (e as CustomEvent<{ slug: string }>).detail?.slug;
+      if (!slug) return;
+      const found = projects.find((p) => p.slug === slug);
+      if (found) {
+        setSelectedTech('All');
+        setActiveProject(found);
+      }
+    };
+    window.addEventListener('open-project-details', handleOpenDetails);
+    return () => window.removeEventListener('open-project-details', handleOpenDetails);
+  }, []);
+
+  // Ensure all projects are visible when highlighting by a skill
+  useEffect(() => {
+    if (selectedSkill) setSelectedTech('All');
+  }, [selectedSkill]);
+
+  const matchedCount = useMemo(() => {
+    if (!selectedSkill) return 0;
+    return projects.filter((p) => projectMatchesSkill(p, selectedSkill)).length;
+  }, [selectedSkill]);
 
   const filterOptions = useMemo(() => {
     const tagSet = new Set<string>();
@@ -99,6 +129,23 @@ export function Projects() {
             })}
           </motion.div>
 
+          {/* Skill highlight banner */}
+          {selectedSkill && onClearSkill && (
+            <div className="mb-8 flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl bg-primary-500/10 border border-primary-500/40 text-sm">
+              <span className="text-slate-200">
+                Highlighting projects using{' '}
+                <strong className="text-primary-300 font-mono">{selectedSkill}</strong> ({matchedCount} of {projects.length})
+              </span>
+              <button
+                type="button"
+                onClick={onClearSkill}
+                className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 hover:border-primary-400 hover:text-primary-300 text-xs font-mono uppercase tracking-wider cursor-pointer transition-colors"
+              >
+                <X size={13} /> Clear
+              </button>
+            </div>
+          )}
+
           <motion.div
             key={selectedTech}
             variants={containerVariants}
@@ -108,10 +155,22 @@ export function Projects() {
           >
             {filteredProjects.map((project) => {
               const ThumbComponent = thumbMap[project.slug];
+              const isHighlighted = selectedSkill ? projectMatchesSkill(project, selectedSkill) : false;
+              const isDimmed = selectedSkill ? !isHighlighted : false;
               return (
-                <motion.div variants={itemVariants} key={project.id} className="h-full">
+                <motion.div
+                  variants={itemVariants}
+                  key={project.id}
+                  className={`h-full transition-opacity duration-300 ${isDimmed ? 'opacity-35' : 'opacity-100'}`}
+                >
                   <TiltCard className="h-full">
-                    <div className="h-full bg-slate-900/40 backdrop-blur-md rounded-2xl border border-white/10 overflow-hidden flex flex-col group relative preserve-3d hover:border-primary-500/50 transition-colors duration-500">
+                    <div
+                      className={`h-full bg-slate-900/40 backdrop-blur-md rounded-2xl border overflow-hidden flex flex-col group relative preserve-3d transition-colors duration-500 ${
+                        isHighlighted
+                          ? 'border-primary-400 ring-2 ring-primary-500/50 shadow-[0_0_25px_rgba(var(--primary-glow),0.3)]'
+                          : 'border-white/10 hover:border-primary-500/50'
+                      }`}
+                    >
                       {/* Card Image */}
                       <div
                         className={`h-48 w-full ${project.image} relative isolate overflow-hidden`}

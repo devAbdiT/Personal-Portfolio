@@ -10,8 +10,14 @@ import {
 } from 'react-icons/si';
 import { FaJava, FaHtml5, FaCss3Alt } from 'react-icons/fa';
 import { VscVscode } from 'react-icons/vsc';
+import { projects, projectMatchesSkill } from '../data/projects';
 
-export function Skills() {
+interface SkillsProps {
+  selectedSkill?: string | null;
+  onSelectSkill?: (skill: string | null) => void;
+}
+
+export function Skills({ selectedSkill = null, onSelectSkill }: SkillsProps) {
   const skillGroups = [
     {
       title: "Frontend",
@@ -97,7 +103,7 @@ export function Skills() {
             Technical <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-secondary-500">Arsenal</span>
           </h2>
           <p className="text-slate-400 font-mono text-sm uppercase tracking-widest pl-1 border-l-2 border-primary-500 inline-block">
-            Technologies & Tools
+            Technologies & Tools • Click a skill used in a project to highlight it
           </p>
         </motion.div>
 
@@ -123,17 +129,49 @@ export function Skills() {
                   </div>
                   
                   <div className="flex flex-wrap gap-2 mt-auto" style={{ transform: "translateZ(20px)" }}>
-                    {group.skills.map(skill => (
-                      <Tooltip key={skill.name} content={skill.detail}>
-                        <span 
-                          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono text-slate-300 bg-slate-950/50 border border-white/10 rounded-md hover:text-primary-300 hover:border-primary-500/50 transition-colors cursor-default"
-                        >
-                          {/* @ts-ignore - className is valid for react-icons */}
-                          <skill.icon className="w-3.5 h-3.5" />
-                          {skill.name}
-                        </span>
-                      </Tooltip>
-                    ))}
+                    {group.skills.map(skill => {
+                      const matchCount = projects.filter((p) => projectMatchesSkill(p, skill.name)).length;
+                      const isSelected = selectedSkill === skill.name;
+
+                      if (matchCount > 0 && onSelectSkill) {
+                        return (
+                          <Tooltip key={skill.name} content={`${skill.detail} • Highlight ${matchCount} project${matchCount > 1 ? 's' : ''}`}>
+                            <button
+                              type="button"
+                              aria-pressed={isSelected}
+                              onClick={() => {
+                                const next = isSelected ? null : skill.name;
+                                onSelectSkill(next);
+                                if (next) {
+                                  document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+                                }
+                              }}
+                              className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono border rounded-md transition-colors cursor-pointer ${
+                                isSelected
+                                  ? 'bg-primary-500 text-slate-950 border-primary-400 font-semibold'
+                                  : 'text-slate-200 bg-slate-950/60 border-primary-500/30 hover:text-primary-300 hover:border-primary-400'
+                              }`}
+                            >
+                              {/* @ts-ignore - className is valid for react-icons */}
+                              <skill.icon className="w-3.5 h-3.5" />
+                              {skill.name}
+                            </button>
+                          </Tooltip>
+                        );
+                      }
+
+                      return (
+                        <Tooltip key={skill.name} content={skill.detail}>
+                          <span 
+                            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono text-slate-400 bg-slate-950/50 border border-white/10 rounded-md cursor-default"
+                          >
+                            {/* @ts-ignore - className is valid for react-icons */}
+                            <skill.icon className="w-3.5 h-3.5" />
+                            {skill.name}
+                          </span>
+                        </Tooltip>
+                      );
+                    })}
                   </div>
                 </div>
               </TiltCard>
