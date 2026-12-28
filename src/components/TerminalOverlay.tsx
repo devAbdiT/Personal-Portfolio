@@ -105,7 +105,7 @@ export function TerminalOverlay() {
         setIsOpen(false);
         return;
       case 'whoami':
-        output = 'Abdi Tadesse — Frontend Engineer. Loc: Addis Abeba, Ethiopia.';
+        output = 'Abdi Tadesse — Full-Stack Developer. Loc: Addis Abeba, Ethiopia.';
         break;
       case 'resume':
       case 'cv':

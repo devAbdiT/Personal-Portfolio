@@ -59,36 +59,18 @@ export function Hero() {
             variants={containerVariants}
             className="flex flex-col"
           >
-            <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-3 mb-6">
-              <div className="inline-flex items-center space-x-2 bg-slate-900/60 backdrop-blur-sm border border-primary-500/30 px-3 py-1.5 rounded-full w-max shadow-[0_0_12px_rgba(var(--primary-glow),0.15)]">
-                <span className="w-2 h-2 rounded-full bg-primary-400 animate-pulse shadow-[0_0_8px_rgba(var(--primary-glow),0.8)]" />
-                <span className="text-xs font-mono text-primary-400 tracking-wider">SYSTEM.ONLINE</span>
-              </div>
-
-              <div className="inline-flex items-center space-x-2.5 bg-slate-900/60 backdrop-blur-sm border border-secondary-500/30 hover:border-secondary-500/60 px-3.5 py-1.5 rounded-full shadow-[0_0_15px_rgba(var(--secondary-glow),0.15)] transition-all">
-                <span className="relative flex h-2 w-2 flex-shrink-0">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-secondary-400 shadow-[0_0_8px_rgba(var(--secondary-glow),0.8)]" />
-                </span>
-                <span className="text-xs font-mono text-slate-300 flex items-center gap-1.5">
-                  <span className="text-secondary-400 font-semibold">Currently Advancing:</span>
-                  <span className="text-slate-200">Node.js</span>
-                </span>
-              </div>
-            </motion.div>
-            
             <motion.h1 variants={itemVariants} className="text-5xl md:text-7xl font-display font-bold leading-tight mb-4">
-              <span className="block text-slate-100">Elevating</span>
+              <span className="block text-slate-100">Building Full-Stack</span>
               <span className="block text-transparent bg-clip-text bg-gradient-to-r from-primary-400 via-primary-500 to-secondary-500">
-                Digital Realities
+                Web Applications
               </span>
             </motion.h1>
             
             <motion.div variants={itemVariants} className="bg-white/5 backdrop-blur-md border border-white/10 p-6 rounded-2xl max-w-md mt-4 shadow-[0_8px_32px_rgba(0,0,0,0.3)]">
               <h2 className="text-xl font-medium text-slate-200 mb-2">Abdi Tadesse</h2>
-              <p className="text-primary-400 font-mono text-sm mb-4">Frontend Engineer</p>
+              <p className="text-primary-400 font-mono text-sm mb-4">Full-Stack Developer</p>
               <p className="text-slate-400 text-sm leading-relaxed mb-6">
-                Passionate Frontend Engineer crafting modern, responsive web experiences with React and Next.js. I focus on writing clean, elegant code to translate complex requirements into seamless and performant user interfaces.
+                Full-Stack Developer and 4th-year Software Engineering student building web applications end to end — from responsive interfaces with React and Next.js to backend APIs and data layers with Node.js, Prisma, PostgreSQL, and MongoDB.
               </p>
               <div className="flex flex-wrap gap-4">
                 <motion.a 

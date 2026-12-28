@@ -18,7 +18,7 @@ export function Contact() {
           Let's Connect
         </h2>
         <p className="text-slate-400 text-lg max-w-xl mb-12">
-          Looking to collaborate on spatial experiences, modern web infrastructures, or boundary-pushing digital constructs?
+          I'm open to full-stack internships and junior developer roles. Feel free to reach out if you'd like to discuss an opportunity or a project.
         </p>
 
         {/* Contact Info Card */}
