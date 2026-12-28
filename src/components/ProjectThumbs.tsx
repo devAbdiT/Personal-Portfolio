@@ -270,3 +270,85 @@ export function HabitTrackerThumb() {
     </svg>
   );
 }
+
+/* ------------------------------------------------------------------
+   5) TypeRace: multiplayer race lanes, live typing prompt and WPM card
+------------------------------------------------------------------- */
+export function TypeRaceThumb() {
+  return (
+    <svg {...svgProps} role="img" aria-label="Multiplayer typing race lanes above a live typing prompt and WPM readout">
+      <rect className="fill-bg" width="680" height="411" />
+
+      {/* Top multiplayer race track panel */}
+      <rect className="fill-surface stroke-line" x="45" y="42" width="590" height="142" rx="12" strokeWidth="1" />
+      <rect className="fill-soft" x="72" y="60" width="90" height="7" rx="3" />
+      <rect className="fill-line dim" x="565" y="56" width="44" height="14" rx="7" />
+
+      {/* Finish line */}
+      <line className="stroke-line" x1="585" y1="78" x2="585" y2="168" strokeWidth="2" strokeDasharray="5 5" />
+
+      {/* Lane 1 (leader) */}
+      <rect className="fill-bg" x="72" y="84" width="500" height="18" rx="9" />
+      <rect className="fill-secondary" x="72" y="84" width="388" height="18" rx="9" />
+      <circle className="fill-bg stroke-secondary" cx="460" cy="93" r="10" strokeWidth="3" />
+
+      {/* Lane 2 */}
+      <rect className="fill-bg" x="72" y="114" width="500" height="18" rx="9" />
+      <rect className="fill-primary" x="72" y="114" width="302" height="18" rx="9" />
+      <circle className="fill-bg stroke-soft" cx="374" cy="123" r="10" strokeWidth="3" />
+
+      {/* Lane 3 */}
+      <rect className="fill-bg" x="72" y="144" width="500" height="18" rx="9" />
+      <rect className="fill-accent" x="72" y="144" width="218" height="18" rx="9" />
+      <circle className="fill-bg stroke-line" cx="290" cy="153" r="10" strokeWidth="3" />
+
+      {/* Bottom-left live typing prompt card */}
+      <rect className="fill-surface stroke-secondary" x="45" y="206" width="405" height="162" rx="12" strokeWidth="1" />
+      {/* Typed words line 1 */}
+      <rect className="fill-secondary" x="72" y="236" width="68" height="11" rx="3" />
+      <rect className="fill-secondary" x="150" y="236" width="92" height="11" rx="3" />
+      <rect className="fill-secondary" x="252" y="236" width="58" height="11" rx="3" />
+      <rect className="fill-primary" x="320" y="236" width="84" height="11" rx="3" />
+      {/* Active typing line 2 with caret */}
+      <rect className="fill-secondary" x="72" y="264" width="110" height="11" rx="3" />
+      <rect className="fill-accent" x="192" y="264" width="46" height="11" rx="3" />
+      <rect className="fill-soft" x="246" y="259" width="4" height="21" rx="2" />
+      <rect className="fill-line dim" x="258" y="264" width="76" height="11" rx="3" />
+      <rect className="fill-line dim" x="344" y="264" width="64" height="11" rx="3" />
+      {/* Upcoming line 3 */}
+      <rect className="fill-line dim" x="72" y="292" width="90" height="11" rx="3" />
+      <rect className="fill-line dim" x="172" y="292" width="120" height="11" rx="3" />
+      <rect className="fill-line dim" x="302" y="292" width="72" height="11" rx="3" />
+
+      {/* Mini keyboard row */}
+      <g transform="translate(72, 326)">
+        <rect className="fill-line dim" x="0" y="0" width="24" height="20" rx="4" />
+        <rect className="fill-line dim" x="30" y="0" width="24" height="20" rx="4" />
+        <rect className="fill-secondary" x="60" y="0" width="24" height="20" rx="4" />
+        <rect className="fill-line dim" x="90" y="0" width="24" height="20" rx="4" />
+        <rect className="fill-line dim" x="120" y="0" width="110" height="20" rx="4" />
+        <rect className="fill-primary" x="236" y="0" width="24" height="20" rx="4" />
+        <rect className="fill-line dim" x="266" y="0" width="24" height="20" rx="4" />
+        <rect className="fill-line dim" x="296" y="0" width="24" height="20" rx="4" />
+        <rect className="fill-line dim" x="326" y="0" width="24" height="20" rx="4" />
+      </g>
+
+      {/* Bottom-right WPM & Elo panel */}
+      <rect className="fill-surface stroke-line" x="470" y="206" width="165" height="162" rx="12" strokeWidth="1" />
+      <circle className="fill-bg stroke-line" cx="552" cy="272" r="40" strokeWidth="8" />
+      <path
+        className="stroke-secondary"
+        d="M552 232 A40 40 0 1 1 516 290"
+        fill="none"
+        strokeWidth="8"
+        strokeLinecap="round"
+      />
+      <rect className="fill-soft" x="530" y="264" width="44" height="10" rx="3" />
+      <rect className="fill-line" x="536" y="280" width="32" height="6" rx="3" />
+
+      {/* Elo badge */}
+      <rect className="fill-primary" x="498" y="330" width="108" height="22" rx="11" />
+      <rect className="fill-bg" x="524" y="337" width="56" height="8" rx="3" />
+    </svg>
+  );
+}
