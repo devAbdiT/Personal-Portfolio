@@ -1,28 +1,17 @@
-import { Briefcase, GraduationCap, ArrowRight, Download } from 'lucide-react';
+import { GraduationCap, ArrowRight, Download } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Tooltip } from './Tooltip';
 
 export function Experience() {
   const experiences = [
     {
-      type: 'work',
-      title: "Software Engineering Student",
-      organization: "Jimma University",
-      date: "Present (3rd Year)",
-      description: "Dedicated student with a strong focus on frontend web development, currently expanding skill set into backend development.",
-      tooltip: "Current 3rd Year Student",
-      activeFocus: "Node.js"
-    },
-    {
-      type: 'edu',
       title: "BSc in Software Engineering",
       organization: "Jimma University, Ethiopia",
-      date: "Expected 2027/28",
-      description: "Relevant Coursework: Data Structures & Algorithms, Object-Oriented Programming (Java/C++), Database Management Systems, Web Programming.",
-      tooltip: "Expected Graduation: 2028"
+      date: "4th Year • Expected 2027/28",
+      description: "4th-year Software Engineering student focused on full-stack web development. Relevant Coursework: Data Structures & Algorithms, Object-Oriented Programming (Java/C++), Database Management Systems, Web Programming.",
+      tooltip: "4th Year Student • Expected Graduation: 2027/28"
     },
     {
-      type: 'edu',
       title: "ALX ProDev Frontend Certificate",
       organization: "ALX Africa",
       date: "Completed",
@@ -88,7 +77,7 @@ export function Experience() {
                   <div className={`p-6 bg-slate-900/40 backdrop-blur-md border border-white/10 rounded-2xl transform transition-transform duration-500 hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(0,0,0,0.5)] hover:border-primary-500/30 ${idx % 2 === 0 ? 'sm:mr-12 text-left' : 'sm:ml-12 sm:text-right text-left'}`}>
                     
                     <div className={`flex items-center gap-3 mb-2 text-primary-400 ${idx % 2 !== 0 ? 'sm:justify-end' : ''}`}>
-                      {exp.type === 'work' ? <Briefcase size={18} /> : <GraduationCap size={18} />}
+                      <GraduationCap size={18} />
                       <span className="font-mono text-xs tracking-wider font-semibold uppercase">{exp.date}</span>
                     </div>
 
@@ -100,17 +89,6 @@ export function Experience() {
                     <p className="text-slate-400 text-sm leading-relaxed">
                       {exp.description}
                     </p>
-
-                    {exp.activeFocus && (
-                      <div className="mt-4 pt-3 border-t border-white/10 flex items-center gap-2">
-                        <span className="relative flex h-2 w-2 flex-shrink-0">
-                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary-400 opacity-75" />
-                          <span className="relative inline-flex rounded-full h-2 w-2 bg-secondary-400 shadow-[0_0_8px_rgba(var(--secondary-glow),0.8)]" />
-                        </span>
-                        <span className="font-mono text-xs text-secondary-400 font-semibold">Currently Advancing:</span>
-                        <span className="font-mono text-xs text-slate-300">{exp.activeFocus}</span>
-                      </div>
-                    )}
                   </div>
                 </div>
 

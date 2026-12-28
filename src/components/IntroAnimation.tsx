@@ -140,7 +140,7 @@ export function IntroAnimation() {
                 </span>
               </div>
               <span className="font-mono text-[10px] md:text-xs text-primary-400/80 tracking-widest uppercase">
-                Elevating Digital Realities
+                Full-Stack Developer
               </span>
 
               {/* Fast Futuristic Progress Bar */}

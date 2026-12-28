@@ -54,8 +54,11 @@ export function ThemeSwitcher() {
         )}
       </AnimatePresence>
       <button 
+        type="button"
+        aria-label="Switch color theme"
+        aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
-        className={`w-12 h-12 bg-slate-900 border border-white/10 rounded-full flex items-center justify-center text-primary-400 hover:text-primary-300 hover:bg-slate-800 transition-colors shadow-[0_0_15px_rgba(var(--primary-glow),0.5)] group ${isOpen ? 'bg-slate-800 text-primary-300' : ''}`}
+        className={`w-12 h-12 bg-slate-900 border border-white/10 rounded-full flex items-center justify-center text-primary-400 hover:text-primary-300 hover:bg-slate-800 transition-colors shadow-[0_0_15px_rgba(var(--primary-glow),0.5)] group cursor-pointer ${isOpen ? 'bg-slate-800 text-primary-300' : ''}`}
       >
         <Palette size={20} className="group-hover:scale-110 transition-transform" />
       </button>

@@ -1,8 +1,8 @@
-# Abdi Tadesse | Frontend Engineer Portfolio
+# Abdi Tadesse | Full-Stack Developer Portfolio
 
 ![Portfolio Preview](./public/preview.png)
 
-A modern, highly interactive, and performant 3D developer portfolio built to showcase my technical skills, projects, and experience as a Frontend Engineer.
+A modern, highly interactive, and performant 3D developer portfolio built to showcase my technical skills, projects, and experience as a Full-Stack Developer.
 
 ## ✨ Key Features
 
