@@ -1,7 +1,10 @@
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
-import { WireframeGlobe } from './WireframeGlobe';
-import { useEffect } from 'react';
+import { useEffect, lazy, Suspense } from 'react';
 import { Download } from 'lucide-react';
+
+const WireframeGlobe = lazy(() =>
+  import('./WireframeGlobe').then((m) => ({ default: m.WireframeGlobe }))
+);
 
 export function Hero() {
   const mouseX = useMotionValue(0);
@@ -104,7 +107,9 @@ export function Hero() {
           style={{ x: globeX, y: globeY, rotateX: globeRotateX, rotateY: globeRotateY }}
           className="flex justify-center items-center pointer-events-none"
         >
-          <WireframeGlobe />
+          <Suspense fallback={<div className="w-64 h-64 md:w-96 md:h-96" aria-hidden="true" />}>
+            <WireframeGlobe />
+          </Suspense>
         </motion.div>
 
       </div>

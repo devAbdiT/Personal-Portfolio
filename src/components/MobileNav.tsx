@@ -10,7 +10,7 @@ export function MobileNav() {
   ];
 
   return (
-    <nav className="fixed bottom-4 left-4 right-4 z-50 sm:hidden">
+    <nav aria-label="Mobile navigation" className="fixed bottom-4 left-4 right-4 z-50 sm:hidden">
       <ul className="flex items-center justify-around bg-slate-900/90 backdrop-blur-md border border-white/10 p-3 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
         {navItems.map((item) => (
           <li key={item.id}>

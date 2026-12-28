@@ -1,7 +1,10 @@
 import { motion, useMotionValue, useSpring, useTransform, useMotionTemplate } from 'motion/react';
-import { useEffect } from 'react';
+import { useEffect, lazy, Suspense } from 'react';
 import { usePowerMode } from '../contexts/PowerModeContext';
-import { CyberBackground3D } from './CyberBackground3D';
+
+const CyberBackground3D = lazy(() =>
+  import('./CyberBackground3D').then((m) => ({ default: m.CyberBackground3D }))
+);
 
 export function Background() {
   const mouseX = useMotionValue(0);
@@ -51,7 +54,9 @@ export function Background() {
   return (
     <div className="fixed inset-0 z-[-1] bg-slate-950 overflow-hidden perspective-1000">
       {/* 3D Undulating Cyber Wave Terrain & Floating Polyhedra Mesh */}
-      <CyberBackground3D />
+      <Suspense fallback={null}>
+        <CyberBackground3D />
+      </Suspense>
 
       {/* Ambient Radial Lights */}
       <motion.div 

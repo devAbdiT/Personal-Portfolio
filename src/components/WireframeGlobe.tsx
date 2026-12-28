@@ -1,3 +1,4 @@
+import type { ComponentType } from 'react';
 import { motion } from 'motion/react';
 import { usePowerMode } from '../contexts/PowerModeContext';
 import { SiReact, SiNextdotjs, SiMongodb, SiTypescript, SiPostgresql, SiTailwindcss, SiGithub, SiPrisma, SiMysql } from 'react-icons/si';
@@ -54,6 +55,7 @@ export function WireframeGlobe() {
         // automatically when the user switches themes.
         const borderVar = isPrimary ? 'var(--primary-500)' : 'var(--secondary-500)';
         const glowVar   = isPrimary ? 'var(--primary-glow)' : 'var(--secondary-glow)';
+        const OrbitIcon = orbit.Icon as ComponentType<{ className?: string }>;
 
         return (
           <div
@@ -87,7 +89,7 @@ export function WireframeGlobe() {
                     boxShadow: `0 0 14px rgba(${glowVar}, 0.4), inset 0 0 8px rgba(${glowVar}, 0.1)`,
                   }}
                 >
-                  <orbit.Icon className={`${orbit.color} ${orbit.iconSize}`} />
+                  <OrbitIcon className={`${orbit.color} ${orbit.iconSize}`} />
                 </motion.div>
               </div>
             </motion.div>

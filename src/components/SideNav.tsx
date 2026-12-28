@@ -11,12 +11,13 @@ export function SideNav() {
   ];
 
   return (
-    <nav className="fixed left-2 md:left-6 top-1/2 -translate-y-1/2 z-50 hidden sm:block">
+    <nav aria-label="Section navigation" className="fixed left-2 md:left-6 top-1/2 -translate-y-1/2 z-50 hidden sm:block">
       <ul className="flex flex-col gap-6 bg-slate-900/40 backdrop-blur-md border border-white/10 p-3 rounded-full shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
         {navItems.map((item) => (
           <li key={item.id} className="relative group">
             <a
               href={`#${item.id}`}
+              aria-label={item.label}
               className="flex items-center justify-center w-10 h-10 rounded-full text-slate-400 transition-all duration-300 hover:text-primary-400 hover:bg-slate-800"
             >
               <item.icon size={20} className="group-hover:drop-shadow-[0_0_8px_rgba(var(--primary-glow),0.8)]" />
